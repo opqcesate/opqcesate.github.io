@@ -27,6 +27,22 @@
 
 window.EVENTI_OPQ = [
   {
+    data: "2026-12-12", ora: "21:00",
+    titolo: "Sip & Clay (vol. 1)",
+    sottotitolo: "Mani nell'argilla e un drink a portata: due serate per dare forma al tuo pezzo. Nello spazio atelier",
+    rassegna: "", tipo: "incontri", etichetta: "Laboratorio",
+    ingresso: "Con tessera soci OPQ (5€) · Partecipazione 5€ · Prenotazione su Eventbrite (link nella bio Instagram)",
+    locandina: "assets/img/locandine/sip-and-clay.jpg"
+  },
+  {
+    data: "2026-12-20", ora: "17:00",
+    titolo: "Sip & Clay (vol. 2)",
+    sottotitolo: "Mani nell'argilla e un drink a portata: due serate per dare forma al tuo pezzo. Nello spazio atelier",
+    rassegna: "", tipo: "incontri", etichetta: "Laboratorio",
+    ingresso: "Con tessera soci OPQ (5€) · Partecipazione 5€ · Prenotazione su Eventbrite (link nella bio Instagram)",
+    locandina: "assets/img/locandine/sip-and-clay.jpg"
+  },
+  {
     data: "2026-11-27", ora: "21:00",
     titolo: "Crewditè",
     sottotitolo: "Stand up comedy servita cruda. Il collettivo Crewdité sale sul palchetto di OPQ",
