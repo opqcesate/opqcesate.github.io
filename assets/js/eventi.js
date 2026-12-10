@@ -27,6 +27,22 @@
 
 window.EVENTI_OPQ = [
   {
+    data: "2026-12-18", ora: "21:30",
+    titolo: "Natale tra soci e vin brulé",
+    sottotitolo: "Una serata natalizia per salutare i nostri soci, con il quartetto swing Swinging Pearls e tanto vin brulé caldo",
+    rassegna: "", tipo: "feste",
+    ingresso: "Ingresso gratuito con tessera soci OPQ (5€)",
+    locandina: "assets/img/locandine/natale-soci-vin-brule.jpg"
+  },
+  {
+    data: "2026-12-13", ora: "15:00",
+    titolo: "MTG Pauper",
+    sottotitolo: "Pomeriggio open play di Magic: The Gathering nel formato Pauper, per giocare e conoscere nuovi sfidanti. Iniziativa amatoriale indipendente e non ufficiale",
+    rassegna: "", tipo: "incontri", etichetta: "Giochi",
+    ingresso: "Ingresso gratuito con tessera soci OPQ (5€)",
+    locandina: "assets/img/locandine/mtg-pauper.jpg"
+  },
+  {
     data: "2026-12-12", ora: "21:00",
     titolo: "Sip & Clay (vol. 1)",
     sottotitolo: "Mani nell'argilla e un drink a portata: due serate per dare forma al tuo pezzo. Nello spazio atelier",
