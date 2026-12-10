@@ -127,7 +127,7 @@
     var conta = function (t) { return t === "tutti" ? passati.length : passati.filter(function (e) { return e.tipo === t; }).length; };
     var mostra = function (t) {
       var lista = t === "tutti" ? passati : passati.filter(function (e) { return e.tipo === t; });
-      archivio.innerHTML = lista.map(schedaLocandina).join("");
+      archivio.innerHTML = lista.map(rigaAgenda).join(""); /* archivio sempre a elenco, come il programma */
     };
     mostra("tutti");
     $$(".filtri button").forEach(function (b) {
