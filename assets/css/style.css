@@ -628,13 +628,14 @@ body:has(.nav.aperto) .schede-fascia { z-index: 10; }
 
 /* --- Griglia: agenda --- */
 .agenda button { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); }
-.agenda .giorno { grid-column: 1 / span 4; }
-.agenda .titolo { grid-column: 5 / span 5; }
+/* data stretta a sinistra e titolo subito accanto (niente vuoto in mezzo) */
+.agenda .giorno { grid-column: 1 / span 2; }
+.agenda .titolo { grid-column: 3 / span 7; }
 .agenda .rassegna { grid-column: 10 / span 2; }
 .agenda img { grid-column: 12; width: 100%; }
 @media (max-width: 1000px) {
   .agenda .rassegna { display: none; }
-  .agenda .titolo { grid-column: 5 / span 6; }
+  .agenda .titolo { grid-column: 3 / span 8; }
   .agenda img { grid-column: 11 / span 2; }
 }
 @media (max-width: 760px) {
