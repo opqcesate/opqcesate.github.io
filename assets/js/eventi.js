@@ -27,6 +27,14 @@
 
 window.EVENTI_OPQ = [
   {
+    data: "2026-12-19", ora: "10:30",
+    titolo: "Peripezie d'inverno",
+    sottotitolo: "Leggiamo insieme piccole meraviglie, capaci di illuminare anche l'inverno. Mattina di lettura e laboratorio creativo per bambine e bambini dai 4 ai 10 anni, a cura di Spazio Pistako",
+    rassegna: "", tipo: "incontri", etichetta: "Bambini",
+    ingresso: "10€ con merenda · Prenotazione gradita: spaziopistakoaps@gmail.com",
+    locandina: "assets/img/locandine/peripezie-d-inverno.jpg"
+  },
+  {
     data: "2026-12-18", ora: "21:30",
     titolo: "Natale tra soci e vin brulé",
     sottotitolo: "Una serata natalizia per salutare i nostri soci, con il quartetto swing Swinging Pearls e tanto vin brulé caldo",
