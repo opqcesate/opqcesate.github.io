@@ -149,12 +149,47 @@
     $(".l-data", dialogo).textContent = lunga(e).replace(", ore ", " ✶ ore ");
     $("h3", dialogo).textContent = e.titolo;
     var info = [e.sottotitolo, e.rassegna ? "Rassegna " + e.rassegna : (e.etichetta || ""), e.ingresso].filter(Boolean);
-    $(".l-info", dialogo).innerHTML = info.map(function (t) { return '<p class="riga-info">' + esc(t).replace(/tessera soci/i, function (m) { return '<span class="timbro">' + m + '</span>'; }) + '</p>'; }).join("");
+    $(".l-info", dialogo).innerHTML = info.map(function (t) { return '<p class="riga-info">' + esc(t).replace(/tessera soci/i, function (m) { return '<span class="timbro">' + m + '</span>'; }) + '</p>'; }).join("") +
+      (e.foto ? '<p class="riga-info"><a class="link-freccia" href="eventi.html#' + esc(e.foto) + '">Guarda le foto della serata</a></p>' : "");
     dialogo.showModal();
   });
   if (dialogo) {
     $(".chiudi", dialogo).addEventListener("click", function () { dialogo.close(); });
     dialogo.addEventListener("click", function (ev) { if (ev.target === dialogo) dialogo.close(); });
+  }
+
+  /* ---------- Foto delle serate: al clic (o al tocco) si aprono grandi, con la didascalia sotto ---------- */
+  var figure = $$(".galleria figure");
+  if (figure.length) {
+    var fd = document.createElement("dialog");
+    fd.className = "lightbox lightbox-foto";
+    fd.setAttribute("aria-label", "Foto della serata");
+    fd.innerHTML = '<button class="pulsante chiudi" type="button">Chiudi ✕</button>' +
+      '<figure class="foto-grande"><img src="" alt=""><figcaption></figcaption>' +
+      '<div class="foto-frecce"><button class="pulsante" type="button" data-passo="-1" aria-label="Foto precedente">←</button>' +
+      '<button class="pulsante" type="button" data-passo="1" aria-label="Foto successiva">→</button></div></figure>';
+    document.body.appendChild(fd);
+    var attuale = 0;
+    var mostraFoto = function (i) {
+      attuale = (i + figure.length) % figure.length;
+      var f = figure[attuale], img = $("img", f), cap = $("figcaption", f);
+      $("img", fd).src = img.getAttribute("src"); $("img", fd).alt = img.alt;
+      var c = $("figcaption", fd);
+      c.textContent = cap ? cap.textContent : ""; c.hidden = !cap;
+    };
+    figure.forEach(function (f, i) {
+      f.tabIndex = 0; f.setAttribute("role", "button");
+      var apri = function () { mostraFoto(i); if (!fd.open) fd.showModal(); };
+      f.addEventListener("click", apri);
+      f.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); apri(); } });
+    });
+    $(".chiudi", fd).addEventListener("click", function () { fd.close(); });
+    $$("[data-passo]", fd).forEach(function (b) { b.addEventListener("click", function () { mostraFoto(attuale + +b.dataset.passo); }); });
+    fd.addEventListener("click", function (ev) { if (ev.target === fd || ev.target.classList.contains("foto-grande")) fd.close(); });
+    fd.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowRight") mostraFoto(attuale + 1);
+      if (ev.key === "ArrowLeft") mostraFoto(attuale - 1);
+    });
   }
 
   /* ---------- Schede della pagina eventi ---------- */
@@ -177,9 +212,21 @@
         var n = schede[(i + d + schede.length) % schede.length]; n.focus(); attiva(n.dataset.scheda, true);
       });
     });
-    var richiesta = location.hash.replace("#", "");
     var valide = schede.map(function (b) { return b.dataset.scheda; });
-    attiva(valide.indexOf(richiesta) >= 0 ? richiesta : "programma", false);
+    var daHash = function (primaVolta) {
+      var richiesta = location.hash.replace("#", "");
+      var gruppo = richiesta && document.getElementById(richiesta);
+      /* un gruppo di foto (es. #foto-sip-and-clay) apre la scheda Foto e ci porta sopra */
+      if (gruppo && gruppo.closest("#foto") && richiesta !== "foto") {
+        richiesta = "foto";
+        var d = $("dialog.lightbox"); if (d && d.open) d.close();
+        setTimeout(function () { gruppo.scrollIntoView({ block: "start" }); }, 50);
+      }
+      if (valide.indexOf(richiesta) >= 0) attiva(richiesta, false);
+      else if (primaVolta) attiva("programma", false);
+    };
+    daHash(true);
+    window.addEventListener("hashchange", function () { daHash(false); });
   }
 
   /* ---------- Statuto: apri/chiudi tutti ---------- */

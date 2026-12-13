@@ -23,6 +23,8 @@
                  es. "Teatro"
    - ingresso:   testo libero
    - locandina:  percorso dell'immagine
+   - foto:       (facoltativo) id del gruppo di foto nella scheda Foto
+                 di eventi.html, es. "foto-sip-and-clay"
    ========================================================= */
 
 window.EVENTI_OPQ = [
@@ -53,6 +55,7 @@ window.EVENTI_OPQ = [
   {
     data: "2026-12-12", ora: "21:00",
     titolo: "Sip & Clay (vol. 1)",
+    foto: "foto-sip-and-clay",
     sottotitolo: "Mani nell'argilla e un drink a portata: due serate per dare forma al tuo pezzo. Nello spazio atelier",
     rassegna: "", tipo: "incontri", etichetta: "Laboratorio",
     ingresso: "Con tessera soci OPQ (5€) · Partecipazione 5€ · Prenotazione su Eventbrite (link nella bio Instagram)",
