@@ -23,8 +23,9 @@
                  es. "Teatro"
    - ingresso:   testo libero
    - locandina:  percorso dell'immagine
-   - foto:       (facoltativo) id del gruppo di foto nella scheda Foto
-                 di eventi.html, es. "foto-sip-and-clay"
+   - foto:       (facoltativo) nomi delle foto della serata in
+                 assets/img/eventi/, senza ".jpg": si vedono sotto la
+                 locandina quando la si apre, es. ["diorama-01", "diorama-02"]
    ========================================================= */
 
 window.EVENTI_OPQ = [
@@ -50,16 +51,17 @@ window.EVENTI_OPQ = [
     sottotitolo: "Pomeriggio open play di Magic: The Gathering nel formato Pauper, per giocare e conoscere nuovi sfidanti. Iniziativa amatoriale indipendente e non ufficiale",
     rassegna: "", tipo: "incontri", etichetta: "Giochi",
     ingresso: "Ingresso gratuito con tessera soci OPQ (5€)",
-    locandina: "assets/img/locandine/mtg-pauper.jpg"
+    locandina: "assets/img/locandine/mtg-pauper.jpg",
+    foto: ["mtg-pauper-1", "mtg-pauper-2"]
   },
   {
     data: "2026-12-12", ora: "21:00",
     titolo: "Sip & Clay (vol. 1)",
-    foto: "foto-sip-and-clay",
     sottotitolo: "Mani nell'argilla e un drink a portata: due serate per dare forma al tuo pezzo. Nello spazio atelier",
     rassegna: "", tipo: "incontri", etichetta: "Laboratorio",
     ingresso: "Con tessera soci OPQ (5€) · Partecipazione 5€ · Prenotazione su Eventbrite (link nella bio Instagram)",
-    locandina: "assets/img/locandine/sip-and-clay.jpg"
+    locandina: "assets/img/locandine/sip-and-clay.jpg",
+    foto: ["sip-and-clay-1", "sip-and-clay-2", "sip-and-clay-3", "sip-and-clay-4", "sip-and-clay-5", "sip-and-clay-6", "sip-and-clay-7"]
   },
   {
     data: "2026-12-20", ora: "17:00",
@@ -99,7 +101,8 @@ window.EVENTI_OPQ = [
     sottotitolo: "Sergio Giuntini, “Nomi di battaglia”: storie di antifascismo e resistenza a Novate Milanese",
     rassegna: "Sorsi di cultura", tipo: "incontri",
     ingresso: "Ingresso gratuito con tessera soci OPQ (5€)",
-    locandina: "assets/img/locandine/1025-sorsi-1.jpg"
+    locandina: "assets/img/locandine/1025-sorsi-1.jpg",
+    foto: ["incontro-arco", "libri-giuntini"]
   },
   {
     data: "2026-06-27", ora: "18:00",
@@ -107,7 +110,8 @@ window.EVENTI_OPQ = [
     sottotitolo: "Fritti, birrette e DJ set",
     rassegna: "", tipo: "feste",
     ingresso: "Con tessera soci · 10€ mix fritti + birra o spritz",
-    locandina: "assets/img/locandine/insta-post-55.jpg"
+    locandina: "assets/img/locandine/insta-post-55.jpg",
+    foto: ["postazione-dj"]
   },
   {
     data: "2026-06-24", ora: "21:00",
@@ -123,7 +127,8 @@ window.EVENTI_OPQ = [
     sottotitolo: "Cantautore funky, croccante, sfacciatamente ottimista",
     rassegna: "Giradischi", tipo: "musica",
     ingresso: "Ingresso gratuito con tessera soci OPQ (5€)",
-    locandina: "assets/img/locandine/1.jpg"
+    locandina: "assets/img/locandine/1.jpg",
+    foto: ["diorama-01", "diorama-02"]
   },
   {
     data: "2026-06-13", ora: "21:00",
@@ -163,7 +168,8 @@ window.EVENTI_OPQ = [
     sottotitolo: "Suburbia, Youngover, The Scurbats",
     rassegna: "", tipo: "musica",
     ingresso: "Con tessera soci · 10€ con consumazione",
-    locandina: "assets/img/locandine/insta-post-30-flying-bus.jpg"
+    locandina: "assets/img/locandine/insta-post-30-flying-bus.jpg",
+    foto: ["post-6", "img-0038-colori", "post-5"]
   },
   {
     data: "2026-03-27", ora: "21:30",
@@ -179,7 +185,8 @@ window.EVENTI_OPQ = [
     sottotitolo: "",
     rassegna: "Giradischi", tipo: "musica",
     ingresso: "Con tessera soci · 10€ + consumazione",
-    locandina: "assets/img/locandine/insta-post-25.jpg"
+    locandina: "assets/img/locandine/insta-post-25.jpg",
+    foto: ["5-1"]
   },
   {
     data: "2026-03-12", ora: "21:00",
@@ -211,7 +218,8 @@ window.EVENTI_OPQ = [
     sottotitolo: "Side A e Side B",
     rassegna: "Giradischi", tipo: "musica",
     ingresso: "Con tessera soci · 10€ + consumazione",
-    locandina: "assets/img/locandine/insta-post-18.jpg"
+    locandina: "assets/img/locandine/insta-post-18.jpg",
+    foto: ["1-1", "5", "concerto-righe"]
   },
   {
     data: "2025-12-19", ora: "21:00",
