@@ -1060,23 +1060,46 @@ body > main { flex: 1 0 auto; }
   .galleria figure:hover figcaption { opacity: 1; transform: rotate(-3deg) scale(1); }
 }
 @media (prefers-reduced-motion: reduce) { .galleria figcaption { transition: none; } }
-#foto-sip-and-clay { scroll-margin-top: calc(var(--testata) + 1rem); }
+.galleria figure[id] { scroll-margin-top: calc(var(--testata) + 1rem); }
 
 /* Foto grande (lightbox delle foto): la foto al centro, sotto la didascalia come timbro */
 .galleria figure { cursor: zoom-in; }
 .galleria figure:focus-visible { outline: 2px solid var(--accento); outline-offset: 3px; }
-.lightbox-foto .foto-grande {
-  margin: 0; min-height: 100%; display: grid; justify-items: center; align-content: center; gap: 1.1rem;
-  padding: calc(var(--testata) + 1rem) var(--margine) var(--margine); box-sizing: border-box;
+/* la pista: una foto per schermata, si scorre col dito */
+.lightbox-foto { overflow: hidden; }
+.foto-pista { display: flex; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.foto-pista::-webkit-scrollbar { display: none; }
+.foto-pista figure {
+  flex: 0 0 100%; min-width: 0; box-sizing: border-box; margin: 0; scroll-snap-align: center; scroll-snap-stop: always;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1rem;
+  padding: calc(var(--testata) + .5rem) var(--margine) 3.5rem;
 }
-.lightbox-foto .foto-grande img { max-width: 100%; max-height: calc(100vh - var(--testata) - 9rem); width: auto; height: auto; object-fit: contain; }
+.lightbox-foto .foto-pista img { flex: 0 1 auto; min-height: 0; max-width: 100%; max-height: 100%; width: auto; height: auto; margin: 0; object-fit: contain; }
 .lightbox-foto figcaption {
-  background: var(--accento); color: #fff; padding: .25rem .5rem; transform: rotate(-2deg);
+  flex: none; background: var(--accento); color: #fff; padding: .25rem .5rem; transform: rotate(-2deg);
   font-size: .82rem; font-weight: 500; letter-spacing: .01em; text-transform: uppercase; text-align: center;
 }
-.lightbox-foto .foto-frecce { display: flex; gap: .6rem; }
-@media (max-width: 760px) {
-  .lightbox-foto .foto-grande img { max-height: calc(100vh - var(--testata) - 11rem); }
+/* puntini che scorrono con la foto: rosso al centro, due accanto, due sbiaditi ai margini (posizione da main.js) */
+.foto-punti { position: absolute; left: 50%; bottom: 1.6rem; width: 0; height: .5rem; pointer-events: none; }
+.foto-punti i { position: absolute; left: -.25rem; top: 0; width: .5rem; height: .5rem; border-radius: 50%; background: var(--nero); transition: background-color .2s; }
+.foto-punti i.attivo { background: var(--accento); }
+/* il tiratore: sbuca dal bordo, afferra la foto, dà uno strattone e molla (main.js). Contorno nero spesso, pieno rosso */
+.tiratore { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; visibility: hidden; pointer-events: none; z-index: 1; }
+.tiratore path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.tiratore .sotto path { stroke: var(--nero); } .tiratore .sotto circle { fill: var(--nero); }
+.tiratore .sopra path { stroke: var(--accento); } .tiratore .sopra circle { fill: var(--accento); }
+.tiratore .raggi { stroke: var(--nero); } .tiratore .alone { stroke: var(--carta); }
+/* computer: grandi punte aperte, solo linee, a metà altezza */
+.foto-punta { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .foto-punta:not([hidden]) { display: block; position: absolute; top: 50%; transform: translateY(-50%); padding: 1rem var(--margine); background: none; border: 0; color: var(--nero); cursor: pointer; }
+  .foto-indietro { left: 0; }
+  .foto-avanti { right: 0; }
+  .foto-punta svg { display: block; width: 2.2rem; height: 5.5rem; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: square; overflow: visible; transition: transform .2s; }
+  .foto-punta:hover { color: var(--accento); }
+  .foto-indietro:hover svg { transform: translateX(-.3rem); }
+  .foto-avanti:hover svg { transform: translateX(.3rem); }
+  .foto-pista figure { padding-left: calc(var(--margine) * 2 + 3rem); padding-right: calc(var(--margine) * 2 + 3rem); }
 }
 
 /* Lo spazio: galleria "Una sera da noi" dentro gli ambienti */
@@ -1089,3 +1112,17 @@ html, body { overflow-x: clip; }
 .avviso-foto { margin: 1rem 0 0; font-size: .9rem; color: rgba(18,17,16,.7); }
 .avviso-foto a { color: inherit; }
 .avviso-foto a:hover { color: var(--accento); }
+
+/* Sotto la locandina aperta: le foto della serata */
+.lightbox-serata { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); padding: 0 var(--margine) var(--spazio-blocco); scroll-margin-top: calc(var(--testata) + 1rem); }
+.lightbox-serata figure { margin: 0; cursor: zoom-in; }
+.lightbox-serata .avviso-foto { grid-column: 1 / -1; margin: 0; }
+.lightbox-serata figure:focus-visible { outline: 2px solid var(--accento); outline-offset: 3px; }
+.lightbox-serata img { display: block; width: 100%; height: 100%; max-height: none; margin: 0; aspect-ratio: 4/5; object-fit: cover; }
+.vai-foto { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.vai-foto:hover { color: var(--accento); }
+@media (max-width: 760px) { .lightbox-serata { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* "Chiudi" sempre leggibile anche quando scorre sopra locandina e foto */
+.lightbox .chiudi { background: #e0ddd6; z-index: 2; }
+.lightbox .chiudi:hover { background: var(--accento); }
